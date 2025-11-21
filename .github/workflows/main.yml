@@ -19,7 +19,7 @@ jobs:
           export-secrets-to-outputs: true
           export-secrets-to-environment: true
           api-url: 'https://api.akeyless.io'
-          dynamic-secret: |
+          dynamic-secrets: |
             - name: "/secret/Jenkins/postgres-dynamic"
               output-name: "postgres_dynamic_secret"
       - name: Export Secrets to Environment
