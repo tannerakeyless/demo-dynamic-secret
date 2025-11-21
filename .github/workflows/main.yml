@@ -1,7 +1,6 @@
 name: Fetch Postgres Dynamic Secrets
 
-on: 
-  push
+'on': push
 
 jobs:
   fetch_postgres_dynamic_secrets:
@@ -12,14 +11,14 @@ jobs:
       contents: read
     steps:
       - name: Fetch dynamic secrets from Akeyless
-        id: fetch-dynamic-secrets
         uses: akeyless-community/akeyless-github-action@v1.0.1
+        id: fetch-dynamic-secrets
         with:
           access-id: '${{ secrets.ACCESS_ID }}'
           access-type: jwt
           export-secrets-to-outputs: true
           export-secrets-to-environment: true
-          api-url: 'https://api.akeyless.io/'
+          api-url: 'https://api.akeyless.io'
           dynamic-secrets: |
             - name: "/secret/Jenkins/postgres-dynamic"
               output-name: "postgres_dynamic_secret"
